@@ -1106,7 +1106,7 @@ body.is-555x360 .embed-scale img {
 
 .media-frame {
   background: rgba(0, 0, 0, 0.18);
-  border-radius: 18px;
+  /* border-radius: 18px; */
   overflow: hidden;
   margin: 0 auto;
   width: min(920px, 100%);
