@@ -1,9 +1,42 @@
 document.addEventListener("DOMContentLoaded", () => {
+  initProjectKickerBackLinks();
   initLightbox();
   initContactForm();
   initCarousel();
   initEmbedScrollLock();
 });
+
+function initProjectKickerBackLinks() {
+  const kickers = Array.from(document.querySelectorAll(".project-kicker"));
+  if (!kickers.length) return;
+
+  const categoryRouteMap = {
+    "creative coding": "../creative-coding.html",
+    "web projects": "../web-projects.html",
+    "electronic art": "../electronic-art.html",
+    "experimental media": "../experimental-media.html",
+    archive: "../archive.html",
+  };
+
+  kickers.forEach((kicker) => {
+    if (kicker.querySelector("a")) return;
+
+    const raw = kicker.textContent || "";
+    const category = raw.trim().replace(/\s+/g, " ");
+    if (!category) return;
+
+    const href = categoryRouteMap[category.toLowerCase()];
+    if (!href) return;
+
+    const link = document.createElement("a");
+    link.className = "project-kicker-link";
+    link.href = href;
+    link.textContent = `← ${category}`;
+
+    kicker.textContent = "";
+    kicker.appendChild(link);
+  });
+}
 
 function initLightbox() {
   const images = Array.from(
