@@ -316,6 +316,14 @@ body.home .top-nav {
 @media (max-width: 760px) {
   .work-grid {
     grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+
+  .work-tile,
+  .work-tile:first-child,
+  .work-tile:nth-child(2) {
+    margin-top: 0;
+    margin-bottom: 0;
   }
 }
 
